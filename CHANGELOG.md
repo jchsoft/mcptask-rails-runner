@@ -9,6 +9,31 @@ release notes for the same tag.
 
 Nothing yet.
 
+## 0.3.56
+
+Full binary notes in
+[mcptask-releases v0.3.56](https://github.com/jchsoft/mcptask-releases/releases/tag/v0.3.56).
+
+**Upgrading takes two commands.** `mcptask_runner update --self` replaces the binary; then a bare `mcptask_runner update` in every project on the host, because the bundled `.claude/` assets changed (helpers/test_lock). Run it while no runner is working that checkout. A runner idling in a wait keeps the old binary until its next task or a restart (`launchctl kill SIGTERM`, wait for the job to stop, then `kickstart` on macOS), so restart it.
+
+No wrapper changes.
+
+Binary changes carried by this version:
+
+- A release does its own upgrade steps: migrations (#16122)
+- An edit_failures stall says what state the file was in (#16124)
+- A slowed or sleeping machine is measured and reported, and the work goes on (#16121)
+- The dashboard's Stop and Skip reach a waiting runner (#16073)
+- The skills' version stamp stays out of git, and a half-merged manifest is named (#16115)
+- The shared test lock takes turns (#16106)
+- A runner waiting for the shared test lock asks it every 20 seconds (#16105)
+- A child that says mcptask.online refused it is waited out, not filed as a bug (#16114)
+- The runner's own card lines and notes are all in the user's language (#16075)
+- The host conditions on the card speak the user's language, and a held test lock reads as a wait (#16031)
+- The install's waits and its conclusion speak the user's language (#16071)
+- init no longer asks for the project's work steps; two flags write them (#16076)
+- The preflight closes a task only on a merged pull request that names it as its own (#16099)
+
 ## 0.3.55
 
 Full binary notes in
