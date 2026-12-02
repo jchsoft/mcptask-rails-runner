@@ -9,6 +9,24 @@ release notes for the same tag.
 
 Nothing yet.
 
+## 0.3.57
+
+Full binary notes in
+[mcptask-releases v0.3.57](https://github.com/jchsoft/mcptask-releases/releases/tag/v0.3.57).
+
+**Upgrading takes two commands.** `mcptask_runner update --self` replaces the binary; then a bare `mcptask_runner update` in every project on the host, because the bundled `.claude/` assets changed (helpers/test_lock). Run it while no runner is working that checkout. A runner idling in a wait keeps the old binary until its next task or a restart (`launchctl kill SIGTERM`, wait for the job to stop, then `kickstart` on macOS), so restart it.
+
+No wrapper changes.
+
+Binary changes carried by this version:
+
+- A merged migration finishes in a checkout with local changes, and the old manifest version line is put back (#16171)
+- `migrate` outside a runner project says so, and still does the machine's part (#16158)
+- Releasing the shared test lock no longer breaks an acquire in progress (#16163)
+- A migration that cannot reach the git host waits instead of filing a bug (#16169)
+- A migration's pull request merges without a person when it changes only the runner's own files (#16168)
+- The card's task line is in the user's language and names the waiting task (#16179)
+
 ## 0.3.56
 
 Full binary notes in
