@@ -9,6 +9,27 @@ release notes for the same tag.
 
 Nothing yet.
 
+## 0.3.58
+
+Full binary notes in
+[mcptask-releases v0.3.58](https://github.com/jchsoft/mcptask-releases/releases/tag/v0.3.58).
+
+**Upgrading takes two commands.** `mcptask_runner update --self` replaces the binary; then a bare `mcptask_runner update` in every project on the host, because the bundled `.claude/` assets changed (skills/mcptask-read/SKILL.md). Run it while no runner is working that checkout. A runner idling in a wait keeps the old binary until its next task or a restart (`launchctl kill SIGTERM`, wait for the job to stop, then `kickstart` on macOS), so restart it.
+
+No wrapper changes.
+
+Binary changes carried by this version:
+
+- A Story that gains subtasks during its first task is no longer reported as unmerged
+- A stop between two tasks no longer leaves a CLI behind
+- A task's surroundings are read before planning
+- A task's Story is named, and read with its subtasks
+- Every subtask of a Story reads the Story
+- No bug piece for a triage that a short outage stopped
+- A declined urgent bug is not pinned and run again
+- One host carries a Story's merge, and the other no longer reports it failed
+- `/mcptask-read` shows the parent, the blockers and the whole description
+
 ## 0.3.57
 
 Full binary notes in
