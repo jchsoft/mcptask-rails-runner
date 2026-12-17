@@ -9,6 +9,28 @@ release notes for the same tag.
 
 Nothing yet.
 
+## 0.3.59
+
+Full binary notes in
+[mcptask-releases v0.3.59](https://github.com/jchsoft/mcptask-releases/releases/tag/v0.3.59).
+
+**Upgrading takes two commands, and this time the second one is required.** `mcptask_runner update --self` replaces the binary; then a bare `mcptask_runner update` in every project on the host. It moves the project's identity from `CLAUDE.md` into `config/mcptask_runner.yml`, takes back what an earlier `init` wrote into `CLAUDE.md`, `AGENTS.md` and `.claude/settings.local.json`, and refreshes the bundled helpers (helpers/test_lock). Until it has run, a run in that project refuses to start and names `update`. Run it while no runner is working that checkout, then commit the changed `CLAUDE.md` and a removed `AGENTS.md`. A runner idling in a wait keeps the old binary until its next task or a restart (`launchctl kill SIGTERM`, wait for the job to stop, then `kickstart` on macOS), so restart it. A harness profile override that still has an `install.permissions` section no longer loads: delete the section.
+
+No wrapper changes.
+
+Binary changes carried by this version:
+
+- A refusal by the machine no longer files a bug piece
+- An expired CLI login no longer files a bug piece
+- A sleeping machine no longer files a bug piece
+- `init` no longer touches `.claude/settings.local.json`
+- `update` moves an older install off CLAUDE.md, AGENTS.md and settings.local.json
+- `workflow` handles review comments before it takes a task
+- `init --local` keeps the runner's files out of the repository
+- The project's identity moves from CLAUDE.md into `config/mcptask_runner.yml`
+- `init` writes no AGENTS.md
+- The test lock says how long its holder expects to hold it
+
 ## 0.3.58
 
 Full binary notes in
