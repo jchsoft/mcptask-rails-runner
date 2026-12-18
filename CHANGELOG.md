@@ -9,6 +9,30 @@ release notes for the same tag.
 
 Nothing yet.
 
+## 0.3.60
+
+Full binary notes in
+[mcptask-releases v0.3.60](https://github.com/jchsoft/mcptask-releases/releases/tag/v0.3.60).
+
+**Upgrading starts with one command.** `mcptask_runner update --self` replaces the binary. The bundled `.claude/` assets did not change, so nothing on that account asks for a bare `update` in the projects — the sections below say whether anything else does. A runner idling in a wait keeps the old binary until its next task or a restart (`launchctl kill SIGTERM`, wait for the job to stop, then `kickstart` on macOS), so restart it.
+
+No wrapper changes.
+
+Binary changes carried by this version:
+
+- The self-operation gate reads an anchored path as a path
+- `join` clones again over a clone that never finished
+- Leaving a project switches its job off; coming back switches it on
+- The host agent reports a machine status
+- `join` runs the project's `setup` command
+- `host run`: a machine joins a new project by itself
+- A new project needs nothing from a person
+- `join`: clone a project and install its runner with no question
+- `host init`: set up a machine once, in the folder for its projects
+- The machine status names a developer project with no repository URL
+- `join` refuses by name over a variable the machine lacks
+- The idle sweep waits out a git host that drops the connection
+
 ## 0.3.59
 
 Full binary notes in
